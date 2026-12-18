@@ -13,8 +13,8 @@ Sơ đồ gốc nằm trong [architecture.drawio](architecture.drawio) (mở b�
 | Public subnet | `10.0.1.0/24` (us-east-1a), route `0.0.0.0/0` qua Internet Gateway | Trong VPC |
 | Private subnet 1 và 2 | `10.0.2.0/24` (1a) và `10.0.3.0/24` (1b), không có route ra Internet | Trong VPC |
 | EC2 web app | `t3.micro`, Amazon Linux 2023, Flask + gunicorn, gắn `LabInstanceProfile` | Public subnet |
-| RDS PostgreSQL | `db.t3.micro`, 20 GB gp2, không public, không Multi-AZ | Private subnet |
-| ElastiCache Redis | `cache.t3.micro`, 1 node | Private subnet |
+| RDS PostgreSQL | `db.t3.micro`, 20 GiB gp3, không public, không Multi-AZ, tắt backup tự động | Private subnet |
+| ElastiCache Redis | `cache.t3.micro`, Redis 7.1, 1 node, không replica, tắt TLS | Private subnet |
 | CloudWatch | Theo dõi hit ratio, CPU và độ trễ | Dịch vụ giám sát chung |
 
 ## Security group
