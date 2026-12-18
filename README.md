@@ -1,0 +1,25 @@
+# Speeding Up an Application with Amazon ElastiCache (Redis)
+
+Đồ án cuối kỳ môn Điện toán đám mây (HK1 2026-2027), GVHD: TS. Huỳnh Xuân Phụng.
+Đề tài #206, nhóm 1 sinh viên (24110370). Môi trường: AWS Academy Learner Lab, region us-east-1, LabRole.
+
+## Mục tiêu
+Dùng cache-aside và write-through với Amazon ElastiCache (Redis) để giảm tải cho RDS PostgreSQL, rồi đo hiệu quả: so sánh có/không cache, hit ratio, ảnh hưởng của TTL và cách invalidation.
+
+## Kiến trúc
+EC2 (Flask + gunicorn) ở public subnet; RDS PostgreSQL và ElastiCache Redis ở private subnet, chỉ nhận kết nối từ security group của EC2. Chi tiết và sơ đồ: [docs/architecture.md](docs/architecture.md).
+
+![Sơ đồ kiến trúc](docs/architecture.png)
+
+## Cấu trúc thư mục
+| Thư mục | Nội dung | Trạng thái |
+|---|---|---|
+| `docs/notes.md` | Ghi chú các dịch vụ và hai mẫu cache | Xong (tuần 1) |
+| `docs/architecture.md`, `architecture.drawio`, `architecture.png` | Thiết kế và sơ đồ kiến trúc | Xong (tuần 1) |
+| `docs/worklogs/` | Worklog theo ngày: việc làm và số giờ | Cập nhật theo tuần |
+| `infra/setup.sh`, `infra/cleanup.sh` | Script AWS CLI dựng và xóa hạ tầng | Đã viết, **chưa chạy thử** (xem bên dưới) |
+| `app/`, `benchmark/` | Ứng dụng Flask và bộ đo hiệu năng | Sẽ bổ sung ở tuần 2 và 3 |
+
+## Về hạ tầng và script
+- Hạ tầng thực tế trong báo cáo tuần 1 được dựng **bằng giao diện AWS Console** (tài nguyên có hậu tố `-ui`, tag `Project=elasticache-lab`, `Owner=<mssv>`).
+
