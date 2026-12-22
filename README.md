@@ -17,7 +17,8 @@ EC2 (Flask + gunicorn) ở public subnet; RDS PostgreSQL và ElastiCache Redis �
 | `docs/notes.md` | Ghi chú các dịch vụ và hai mẫu cache | Xong (tuần 1) |
 | `docs/architecture.md`, `architecture.drawio`, `architecture.png` | Thiết kế và sơ đồ kiến trúc | Xong (tuần 1) |
 | `docs/worklogs/` | Worklog theo ngày: việc làm và số giờ | Cập nhật theo tuần |
-| `app/`, `benchmark/` | Ứng dụng Flask và bộ đo hiệu năng | Sẽ bổ sung ở tuần 2 và 3 |
+| `infra/setup.sh`, `infra/cleanup.sh` | Script AWS CLI dựng và xóa hạ tầng cùng cấu hình | Bản cuối **chưa chạy thử** |
+| `evidence/` | Ảnh console: hạ tầng và tag (tuần 1) | Xem [evidence/README.md](evidence/README.md) |
 
 ## Về hạ tầng và script
 - Hạ tầng thực tế trong báo cáo tuần 1 được dựng **bằng giao diện AWS Console** (tài nguyên có hậu tố `-ui`, tag `Project=elasticache-lab`, `Owner=<mssv>`).
