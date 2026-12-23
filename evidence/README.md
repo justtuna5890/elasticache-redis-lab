@@ -4,6 +4,7 @@ Tài khoản AWS Academy Learner Lab `5048-4819-8650`, region `us-east-1` (N. Vi
 
 ## Thời gian
 - Console AWS không hiện đồng hồ. Với ảnh tuần 1, mốc thời gian là lúc lưu file ảnh: **18-12-2026, khoảng 20:29 đến 20:45 (GMT+7)**. Ảnh 16 chụp trang Learner Lab cùng buổi (bộ đếm phiên còn 03:40).
+- Ảnh CloudWatch tuần 2 chụp và đo ngày **19-12-2026**, trục thời gian trên biểu đồ là **UTC**.
 
 ## Tuần 1: hạ tầng và tag (`week1/`)
 | Ảnh | Nội dung |
@@ -19,3 +20,10 @@ Tài khoản AWS Academy Learner Lab `5048-4819-8650`, region `us-east-1` (N. Vi
 | [10](week1/10-elasticache.jpg), [15](week1/15-elasticache-tags.jpg) | ElastiCache Redis 7.1 và tag |
 | [11](week1/11-vpc-tags.jpg), [12](week1/12-subnet-private1-tags.jpg), [13](week1/13-sg-app-tags.jpg) | Tag của VPC, subnet private1, SG app |
 | [16](week1/16-learner-lab-gio-va-chi-phi.jpg) | Learner Lab: bộ đếm phiên và chi phí |
+
+## Tuần 2: CloudWatch khi đo (`week2/`)
+| Ảnh | Nội dung |
+|---|---|
+| [17](week2/17-cloudwatch-rds-cpu-connections.jpg) | RDS: CPU và số kết nối, lần đo đầy đủ |
+| [18](week2/18-cloudwatch-redis-hits-misses-cpu.jpg) | Redis: CacheHits, CacheMisses, CPU |
+| [19](week2/19-cloudwatch-rds-report-chay-lai.jpg) | RDS khi chạy lại `report` không cache và có cache |
