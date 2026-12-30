@@ -34,3 +34,12 @@ for ttl in (5, 60, 600):
     print("| %s | %s | %s | %s | %s | %s |" % (
         ttl, cell(r, "rps"), cell(r, "mean_ms"), cell(r, "p95_ms"),
         cell(r, "app_hit_ratio"), cell(r, "redis_hit_ratio")))
+
+print("\n### Bang D. TTL, doc deu 5000 khoa, 1% ghi\n")
+print("| TTL (s) | Requests/s | Mean (ms) | P95 (ms) | Hit ratio (app) | Hit ratio (Redis) | Loi |")
+print("|---|---|---|---|---|---|---|")
+for ttl in (5, 30, 120):
+    r = latest(label="D", scenario="mixed", ttl=ttl)
+    print("| %s | %s | %s | %s | %s | %s | %s |" % (
+        ttl, cell(r, "rps"), cell(r, "mean_ms"), cell(r, "p95_ms"),
+        cell(r, "app_hit_ratio"), cell(r, "redis_hit_ratio"), cell(r, "errors")))

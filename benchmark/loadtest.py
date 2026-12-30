@@ -34,8 +34,10 @@ def redis_counters(base):
     return s["hits"], s["misses"]
 
 
-def pick_id(max_id):
-    """Phan bo lech: mot so san pham duoc doc nhieu hon (giong thuc te)."""
+def pick_id(max_id, dist="pareto"):
+    """pareto: lech rat manh, da so yeu cau roi vao vai san pham dau. uniform: chia deu."""
+    if dist == "uniform":
+        return random.randint(1, max_id)
     return min(int(random.paretovariate(1.1)), max_id)
 
 
@@ -54,6 +56,7 @@ def main():
     ap.add_argument("--duration", type=int, default=30)
     ap.add_argument("--concurrency", type=int, default=20)
     ap.add_argument("--max-id", type=int, default=2000)
+    ap.add_argument("--dist", choices=["pareto", "uniform"], default="pareto")
     ap.add_argument("--write-ratio", type=float, default=0.1, help="chi dung voi mixed")
     ap.add_argument("--ttl", default="", help="chi de ghi vao CSV")
     ap.add_argument("--label", default="")
@@ -73,12 +76,12 @@ def main():
                 if a.scenario == "report":
                     r = call(a.base + "/report" + q)
                 elif a.scenario == "product":
-                    r = call("%s/products/%d%s" % (a.base, pick_id(a.max_id), q))
+                    r = call("%s/products/%d%s" % (a.base, pick_id(a.max_id, a.dist), q))
                 elif random.random() < a.write_ratio:
-                    r = call("%s/products/%d" % (a.base, pick_id(a.max_id)), "PUT",
+                    r = call("%s/products/%d" % (a.base, pick_id(a.max_id, a.dist)), "PUT",
                              {"price": round(random.uniform(1, 1000), 2)})
                 else:
-                    r = call("%s/products/%d%s" % (a.base, pick_id(a.max_id), q))
+                    r = call("%s/products/%d%s" % (a.base, pick_id(a.max_id, a.dist), q))
                 ms = (time.time() - t) * 1000
                 with lock:
                     lat.append(ms)
