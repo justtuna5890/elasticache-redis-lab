@@ -27,3 +27,20 @@ Tài khoản AWS Academy Learner Lab `5048-4819-8650`, region `us-east-1` (N. Vi
 | [17](week2/17-cloudwatch-rds-cpu-connections.jpg) | RDS: CPU và số kết nối, lần đo đầy đủ |
 | [18](week2/18-cloudwatch-redis-hits-misses-cpu.jpg) | Redis: CacheHits, CacheMisses, CPU |
 | [19](week2/19-cloudwatch-rds-report-chay-lai.jpg) | RDS khi chạy lại `report` không cache và có cache |
+
+## Tuần 3: invalidation và TTL, 26-12-2026 (`week3/`)
+Thời gian trên ảnh là UTC.
+
+| Ảnh | Nội dung |
+|---|---|
+| [20](week3/20-invalidation.jpg) | Kiểm tra invalidation, bước 3 đến 8 |
+| [21](week3/21-invalidation-report.jpg) | Bước 1, 2 và kiểm tra lại cache `report` |
+| [22a](week3/22a-ttl-5-va-30.jpg) | Kết quả đo TTL 5 và 30 giây (chụp khi lượt 120 giây đang chạy) |
+| [22](week3/22-ttl-ket-qua.jpg) | Kết quả đo TTL 30 và 120 giây |
+| [23](week3/23-cloudwatch-rds-ttl.jpg) | RDS: CPU và số kết nối khi đo TTL |
+| [24](week3/24-cloudwatch-redis-ttl.jpg) | Redis: CacheHits, CacheMisses, CPU khi đo TTL |
+| [25](week3/25-da-xoa-rds.jpg) | Sau khi dọn: RDS không còn database nào |
+| [26](week3/26-da-xoa-redis.jpg) | Sau khi dọn: ElastiCache không còn Redis nào |
+| [27](week3/27-da-xoa-ec2.jpg) | Sau khi dọn: EC2 ở trạng thái Terminated |
+
+Ngày 26-12-2026 đã xóa EC2, RDS (không giữ snapshot) và ElastiCache (không backup). VPC, subnet và security group được giữ lại.

@@ -71,8 +71,38 @@ Nguồn giá: [Amazon EC2 On-Demand](https://aws.amazon.com/ec2/pricing/on-deman
 ## Nhận xét
 - **Cache hiệu quả nhất với truy vấn nặng.** Khi có 20 yêu cầu cùng lúc, `report` (gom nhóm trên 300.000 dòng) khiến DB bị nghẽn: CPU RDS lên tới 90% và độ trễ trung bình gần 1,8 giây. Bật cache thì CPU RDS trở về mức nghỉ (khoảng 4%), không còn kết nối nào tới DB và độ trễ chỉ còn khoảng 17 ms.
 - **Với truy vấn nhẹ, lợi ích ít hơn.** `product` (đọc một dòng theo khóa chính) chỉ nhanh hơn khoảng 12,7 lần, vì bản thân truy vấn này đã khá nhanh dù không có cache.
-- **TTL 5, 60 và 600 giây cho kết quả gần nhau** trong phép đo này (hit ratio từ 0,98 đến 0,993; requests/s từ 550 đến 574). Có thể là do chỉ đọc 2.000 sản phẩm với phân phối lệch, đồng thời write-through luôn ghi giá trị mới vào cache nên các key hay được đọc vẫn luôn mới. Chưa thể kết luận rằng TTL không quan trọng; muốn thấy rõ ảnh hưởng thì cần thử với tập khóa lớn hơn và ít ghi hơn.
+- **TTL 5, 60 và 600 giây ở bảng 2 cho kết quả gần nhau** vì tải lệch rất mạnh: đa số yêu cầu rơi vào vài sản phẩm đầu, nên các key đó được đọc lại liên tục trước khi hết hạn. Khi đọc đều trên nhiều khóa, TTL ảnh hưởng rõ (bảng 5).
 - **Hạn chế của phép đo:** chương trình đo chạy chung máy t3.micro với server nên hai bên tranh CPU của nhau; mỗi cấu hình chỉ đo một lần; CloudWatch chỉ có độ phân giải 1 phút; dữ liệu mẫu do máy sinh ra và giá sản phẩm bị các yêu cầu ghi thay đổi ngẫu nhiên.
+
+## Bảng 5. TTL khi đọc đều
+
+Chạy `run_ttl.sh`: 20 luồng, mỗi TTL đo 240 giây, đọc đều trên 5.000 sản phẩm, 1% yêu cầu ghi, xóa cache trước mỗi lượt. Bắt đầu 12:47:36 UTC (19:47 giờ Việt Nam).
+
+| TTL (s) | Requests | Requests/s | Mean (ms) | P95 (ms) | P99 (ms) | Hit ratio | Lỗi |
+|---|---|---|---|---|---|---|---|
+| 5 | 26.343 | 109,7 | 182,3 | 224,3 | 329,0 | 0,097 | 0 |
+| 30 | 46.870 | 195,2 | 102,4 | 162,2 | 213,9 | 0,53 | 0 |
+| 120 | 186.287 | 776,2 | 25,8 | 66,3 | 151,0 | 0,947 | 0 |
+
+- TTL 5 giây: mỗi key hết hạn trước khi được đọc lại nên gần như mọi yêu cầu đều xuống DB.
+- TTL 120 giây đạt số requests/s gấp khoảng 7 lần TTL 5 giây.
+- Đổi lại, TTL dài làm dữ liệu cũ tồn tại lâu hơn khi DB bị sửa mà không qua app (xem phần kiểm tra invalidation).
+- CloudWatch (điểm đo 1 phút, lấy giá trị lớn nhất): CPU RDS khoảng 52 đến 59% trong lượt TTL 5 và 30 giây, khoảng 22 đến 34% trong lượt TTL 120 giây ([23](../evidence/week3/23-cloudwatch-rds-ttl.jpg)). Redis CPU không quá khoảng 3% ([24](../evidence/week3/24-cloudwatch-redis-ttl.jpg)).
+- Hạn chế: mỗi TTL chỉ đo một lần; mỗi lượt có cả giai đoạn cache còn trống lúc đầu; chương trình đo chạy chung máy với server.
+
+## Kiểm tra invalidation (TTL 15 giây)
+
+Chạy `test_invalidation.sh` trên sản phẩm số 1.
+
+| Bước | Kết quả |
+|---|---|
+| Đọc lần đầu, rồi đọc lại | `source=db`, sau đó `source=cache` (giá 646,63) |
+| Cập nhật giá qua app (write-through) rồi đọc | `source=cache`, giá mới 111,11 |
+| Đọc `report` sau khi cập nhật giá | `source=db` vì key `report` đã bị xóa |
+| Sửa giá thẳng trong DB thành 222,22 rồi đọc ngay | `source=cache`, **vẫn giá cũ 111,11** |
+| Đọc lại sau khi hết TTL | `source=db`, giá 222,22 |
+
+Kết luận: invalidation chỉ đúng khi mọi thay đổi đi qua app. Thay đổi trực tiếp trong DB chỉ được thấy sau khi key hết TTL, nên TTL là giới hạn trên cho thời gian đọc dữ liệu cũ. Ảnh: [20](../evidence/week3/20-invalidation.jpg), [21](../evidence/week3/21-invalidation-report.jpg).
 
 ## Số liệu thô (mỗi dòng của `results/results.csv`)
 
