@@ -44,3 +44,10 @@ Thời gian trên ảnh là UTC.
 | [27](week3/27-da-xoa-ec2.jpg) | Sau khi dọn: EC2 ở trạng thái Terminated |
 
 Ngày 26-12-2026 đã xóa EC2, RDS (không giữ snapshot) và ElastiCache (không backup). VPC, subnet và security group được giữ lại.
+
+## Tuần 4: dựng lại bằng script (`week4/`), ngày 01-01-2027
+
+| Ảnh | Nội dung |
+|---|---|
+| [28](week4/28-setup-sh.jpg) | `infra/setup.sh` chạy xong trong CloudShell |
+| [29](week4/29-invalidation-chay-lai.jpg) | Kiểm tra invalidation trên hạ tầng mới |

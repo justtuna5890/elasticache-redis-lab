@@ -4,7 +4,7 @@ set -euo pipefail
 export AWS_DEFAULT_REGION=us-east-1
 OWNER="${OWNER:?Hay dat OWNER, vi du OWNER=24110370}"
 PROJECT=elasticache-lab   # gia tri tag Project
-NAME=elasticache-ui        # tien to ten tai nguyen (khop ban dung bang giao dien)
+NAME="${NAME:-elasticache-ui}"   # tien to ten tai nguyen; doi neu trung ten con lai
 IDS="$HOME/ids.env"
 [ -e "$IDS" ] && { echo "Da co $IDS. Chay cleanup.sh truoc."; exit 1; }
 read -rsp "Mat khau RDS (it nhat 8 ky tu, khong dung / @ \" khoang trang): " DB_PASSWORD; echo
